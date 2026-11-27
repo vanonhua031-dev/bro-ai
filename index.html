@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRO AI - Personal AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090b13;color:#fff;
+ font-family:Arial,sans-serif;display:flex;height:100vh;
+}
+.sidebar{
+ width:260px;background:#10131f;padding:22px;
+ border-right:1px solid #25283a;
+ display:flex;flex-direction:column;gap:18px;
+}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+.logo span{color:#fff}
+.new{
+ padding:13px;border:1px solid #37334e;
+ border-radius:12px;background:#1b1c2b;color:white;
+ text-align:left;font-size:15px;
+}
+.menu{color:#aaa;font-size:14px;margin-top:15px}
+.history{color:#ddd;font-size:14px;margin-top:12px}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{
+ height:65px;border-bottom:1px solid #242638;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 22px;
+}
+.model{color:#c4b5fd;font-weight:bold}
+.status{font-size:12px;color:#86efac}
+.content{
+ flex:1;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ padding:20px;overflow:auto;
+}
+.welcome{text-align:center;max-width:650px;width:100%}
+h1{font-size:36px;margin-bottom:10px}
+.gradient{
+ background:linear-gradient(90deg,#a78bfa,#60a5fa);
+ -webkit-background-clip:text;color:transparent;
+}
+.subtitle{color:#999;margin-bottom:35px}
+.features{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin-bottom:25px;text-align:left;
+}
+.feature{
+ background:#141827;border:1px solid #292d42;
+ padding:17px;border-radius:15px;color:#ddd;
+}
+.feature b{display:block;margin-bottom:7px}
+.feature small{color:#888}
+.chat{
+ width:100%;max-width:650px;
+ background:#151827;border:1px solid #39344f;
+ border-radius:18px;padding:12px;
+ display:flex;gap:10px;
+}
+.chat input{
+ flex:1;min-width:0;background:transparent;
+ border:0;outline:none;color:white;font-size:15px;
+}
+button{cursor:pointer}
+.send{
+ border:0;background:#8b5cf6;color:white;
+ padding:12px 17px;border-radius:12px;
+}
+.messages{
+ width:100%;max-width:700px;
+ margin-bottom:20px;
+}
+.msg{
+ padding:15px;margin:10px 0;
+ border-radius:14px;background:#191d2d;
+ line-height:1.6;overflow-wrap:anywhere;
+}
+.user{background:#292044}
+.footer{font-size:11px;color:#666;margin-top:15px}
+@media(max-width:650px){
+ .sidebar{width:72px;padding:15px 9px}
+ .logo{font-size:15px;text-align:center}
+ .new{text-align:center;font-size:0}
+ .new:after{content:"+";font-size:23px}
+ .menu,.history{display:none}
+ h1{font-size:28px}
+ .features{gap:8px}
+ .feature{padding:12px}
+ .top{padding:0 12px}
+}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+ <div class="logo">BRO <span>AI</span></div>
+ <button class="new" onclick="location.reload()">＋ New Chat</button>
+ <div class="menu">WORKSPACE</div>
+ <div class="history">◷ Lịch sử trò chuyện</div>
+ <div class="history">✦ Tạo ảnh AI</div>
+ <div class="history">▧ Phân tích hình ảnh</div>
+ <div class="history">◉ Giọng nói AI</div>
+ <div class="history">▷ Tạo video AI</div>
+</aside>
+
+<main class="main">
+ <header class="top">
+  <span class="model">BRO AI ✦</span>
+  <span class="status">● Personal AI</span>
+ </header>
+
+ <section class="content">
+  <div class="welcome">
+   <h1>Xin chào, <span class="gradient">BRO!</span></h1>
+   <p class="subtitle">Bạn muốn khám phá điều gì hôm nay?</p>
+
+   <div class="features">
+    <div class="feature">
+     <b>✦ Chat AI</b>
+     <small>Trò chuyện cùng trí tuệ nhân tạo</small>
+    </div>
+    <div class="feature">
+     <b>🎨 Tạo ảnh AI</b>
+     <small>Biến ý tưởng thành hình ảnh</small>
+    </div>
+    <div class="feature">
+     <b>▧ Phân tích ảnh</b>
+     <small>Khám phá nội dung hình ảnh</small>
+    </div>
+    <div class="feature">
+     <b>▷ Tạo video AI</b>
+     <small>Biến ý tưởng thành video</small>
+    </div>
+   </div>
+
+   <div class="messages" id="messages"></div>
+
+   <div class="chat">
+    <input id="prompt" placeholder="Nhắn tin cho BRO AI...">
+    <button class="send" onclick="sendMessage()">➤</button>
+   </div>
+   <div class="footer">BRO AI có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.</div>
+  </div>
+ </section>
+</main>
+
+<script>
+function sendMessage(){
+ const input=document.getElementById("prompt");
+ const value=input.value.trim();
+ if(!value)return;
+ const area=document.getElementById("messages");
+ const msg=document.createElement("div");
+ msg.className="msg user";
+ msg.textContent=value;
+ area.appendChild(msg);
+ const reply=document.createElement("div");
+ reply.className="msg";
+ reply.textContent="BRO AI đã nhận được tin nhắn! Hệ thống AI sẽ được kết nối ở bước tiếp theo.";
+ area.appendChild(reply);
+ input.value="";
+}
+document.getElementById("prompt").addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
+});
+</script>
+</body>
+</html>
